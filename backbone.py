@@ -62,10 +62,10 @@ class time_structure():
             self.dicti[self.weeks[i].week] = self.weeks[i]
     
     def get_week(self,weeknumb=None):
-        
+        temp=[]
         if weeknumb==None:
             for i in range(len(self.dicti)):
-                temp=self.dicti[self.weeks[i].week].get_week()
+                temp.append(self.dicti[self.weeks[i].week].get_week())
             return temp
 
         else:
@@ -106,7 +106,7 @@ week1=week_structure(1,[day_expl1,day_expl2])
 week2=week_structure(2,[day_expl3,day_expl4])
 
 time_stru=time_structure([week1,week2])
-print(time_stru.get_week(2))
+print(time_stru.get_week())
 
 print(time_stru.weeks[0].days[1].get_cells("03:45").event)
 
